@@ -218,7 +218,7 @@ function showDash() {
 async function loadReports() {
   document.getElementById('reports-container').innerHTML = '<div class="loading">Loading reports…</div>';
   // Load reports without heavy photo/signature data for the table view
-  const { data, error } = await sb.from('reports').select('id, ref, report_type, submitted_at, client, technician, address, visit_date, service_type, pest_level, next_visit, next_service, followup_required, activity_detected, activity_found').order('submitted_at', { ascending: false });
+  const { data, error } = await sb.from('reports').select('id, ref, job_number, report_type, submitted_at, client, technician, address, visit_date, service_type, pest_level, next_visit, next_service, followup_required, activity_detected, activity_found').order('submitted_at', { ascending: false });
   if (error) { document.getElementById('reports-container').innerHTML = '<div class="loading">Error loading reports: ' + error.message + '</div>'; return; }
   allReports = data || [];
   updateStats();
@@ -248,7 +248,7 @@ function renderTable() {
     if (currentFilter === 'termite' && r.report_type !== 'Termite Bait Monitoring') return false;
     if (currentFilter === 'pest' && r.report_type !== 'General Pest Control') return false;
     if (search) {
-      const hay = [r.client, r.technician, r.address, r.ref].join(' ').toLowerCase();
+      const hay = [r.client, r.technician, r.address, r.ref, r.job_number].join(' ').toLowerCase();
       if (!hay.includes(search)) return false;
     }
     return true;
@@ -306,6 +306,7 @@ async function viewReport(idx, downloadNow=false) {
   if (isTermite) {
     bodyHTML += `
       <div class="r-section"><h3>Site Details</h3>
+        <div class="r-row"><span class="r-key">Job Number</span><span class="r-val">${r.job_number||'—'}</span></div>
         <div class="r-row"><span class="r-key">Client</span><span class="r-val">${r.client||'—'}</span></div>
         <div class="r-row"><span class="r-key">Address</span><span class="r-val">${r.address||'—'}</span></div>
         <div class="r-row"><span class="r-key">Visit Date</span><span class="r-val">${r.visit_date||'—'}</span></div>
@@ -326,6 +327,7 @@ async function viewReport(idx, downloadNow=false) {
   } else {
     bodyHTML += `
       <div class="r-section"><h3>Site Details</h3>
+        <div class="r-row"><span class="r-key">Job Number</span><span class="r-val">${r.job_number||'—'}</span></div>
         <div class="r-row"><span class="r-key">Client</span><span class="r-val">${r.client||'—'}</span></div>
         <div class="r-row"><span class="r-key">Address</span><span class="r-val">${r.address||'—'}</span></div>
         <div class="r-row"><span class="r-key">Visit Date</span><span class="r-val">${r.visit_date||'—'}</span></div>
@@ -461,6 +463,7 @@ function downloadPDF() {
 
   // Site Details
   section('Site Details');
+  row('Job Number', r.job_number);
   row('Client', r.client);
   row('Address', r.address);
   row('Visit Date', r.visit_date);

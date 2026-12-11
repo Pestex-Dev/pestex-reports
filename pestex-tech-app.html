@@ -167,6 +167,7 @@
       <div class="form-section-title">Site Details</div>
       <div class="field"><label>Client Name</label><input type="text" id="t-client" placeholder="e.g. Santos Residence"></div>
       <div class="field"><label>Report Reference</label><input type="text" id="t-ref" placeholder="e.g. Wang-May-2026"></div>
+      <div class="field"><label>Reference / Job Number</label><input type="text" id="t-job" placeholder="Type job or invoice number" autocomplete="off"></div>
       <div class="field"><label>Site Address</label><input type="text" id="t-address" placeholder="Full address"></div>
       <div class="field"><label>Visit Date</label><input type="date" id="t-date"></div>
       <div class="field"><label>Technician Name</label><input type="text" id="t-tech" placeholder="Your name"></div>
@@ -256,6 +257,7 @@
       <div class="form-section-title">Site Details</div>
       <div class="field"><label>Client Name</label><input type="text" id="p-client" placeholder="Client or business name"></div>
       <div class="field"><label>Report Reference</label><input type="text" id="p-ref" placeholder="e.g. Wang-May-2026"></div>
+      <div class="field"><label>Reference / Job Number</label><input type="text" id="p-job" placeholder="Type job or invoice number" autocomplete="off"></div>
       <div class="field"><label>Site Address</label><input type="text" id="p-address" placeholder="Full address"></div>
       <div class="field"><label>Visit Date</label><input type="date" id="p-date"></div>
       <div class="field"><label>Technician Name</label><input type="text" id="p-tech" placeholder="Your name"></div>
@@ -598,6 +600,7 @@ async function submitTermite() {
   const ref = v('t-ref') || genRef(v('t-client'));
   const payload = {
     ref,
+    job_number: v('t-job'),
     report_type: 'Termite Bait Monitoring',
     submitted_at: new Date().toISOString(),
     client: v('t-client'),
@@ -642,6 +645,7 @@ async function submitPest() {
   const ref = v('p-ref') || genRef(v('p-client'));
   const payload = {
     ref,
+    job_number: v('p-job'),
     report_type: 'General Pest Control',
     submitted_at: new Date().toISOString(),
     client: v('p-client'),
